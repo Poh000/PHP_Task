@@ -2,7 +2,6 @@
 
 //importer les ressources
 include "./env.php";
-
 include "./vendor/autoload.php";
 
 //Analyse de l'URL avec parse_url() et retourne ses composants
@@ -77,7 +76,10 @@ if ( !isset($_SESSION["connected"])) {
             $taskController->terminateTask();
             break;
         case "/user/profil":
-            include "App/View/viewUserProfil.php";
+            $userController->afficher();
+            break;
+        case "/password/update":
+            $userController->changePassword();
             break;
         default:
             $homeController->error404();

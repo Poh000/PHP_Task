@@ -30,8 +30,8 @@ class UserController
                     $lastname = Utilitaire::sanitize($_POST["lastname"]);
                     $password = Utilitaire::sanitize($_POST["password"]);
                     //Test si l'utilisateur à ajouter une image
-                    if( isset($_FILES["img"])) {
-                        
+                    if (isset($_FILES["img"])) {
+
                         //récupération du chemin temporaire
                         $tmp = $_FILES["img"]["tmp_name"];
                         //récupération de nom par défault
@@ -41,11 +41,10 @@ class UserController
                         //nouveau nom 
                         $newImgName = $firstname . $lastname . "." . $format;
                         //enregistrement de l'image
-                        move_uploaded_file($tmp,".." . BASE_URL . "/public/image/" . $newImgName);
+                        move_uploaded_file($tmp, ".." . BASE_URL . "/public/image/" . $newImgName);
                         //set name de l'image
                         $this->user->setImg($newImgName);
-                    }
-                    else {
+                    } else {
                         //Set default image
                         $this->user->setImg("profil.png");
                     }
@@ -111,9 +110,43 @@ class UserController
         include "App/View/viewConnexion.php";
     }
 
+    public function afficher()
+    {
+        $this->user->setEmail($_SESSION["email"]);
+        $user = $this->user->findUserByEmail();
+        include "App/View/viewUserProfil.php";
+    }
+
     public function deconnexion()
     {
         session_destroy();
         header('Location: /task/');
+    }
+
+    public function changePassword()
+    {
+        $this->user->setEmail($_SESSION["email"]);
+        $userActuel = $this->user->findUserByEmail();
+        $hash = $userActuel->getPassword();
+        $message = "";
+        if (isset($_POST["update"])) {
+            if (!empty($_POST["ancienmdp"]) && !empty($_POST["nouveaumdp"])) {
+                $ancienmdp = $_POST["ancienmdp"];
+                $nouveaumdp = $_POST["nouveaumdp"];
+                $this->user->setPassword($nouveaumdp);
+                if (password_verify($ancienmdp, $hash)) {
+                    $this->user->hashPassword();
+                    $this->user->updatePassword();
+                    $message = "Le mot de passe a bien été modifié.";
+                } else {
+                    $message = "Mots de passe correspondent pas";
+                }
+            } else {
+                $message = "Les informations de connexion ne sont pas correctes";
+            }
+        } else {
+            $message = "Veuillez remplir les champs";
+        }
+        include "App/View/viewChangePassword.php";
     }
 }

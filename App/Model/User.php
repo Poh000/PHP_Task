@@ -148,7 +148,7 @@ class User
             //Récupération de la valeur de name (category)
             $email = $this->email;
             //Ecrire la requête SQL
-            $request = "SELECT u.id_users AS idUser, u.firstname, u.lastname, u.password , u.img FROM users AS u WHERE u.email = ?";
+            $request = "SELECT u.id_users AS idUser,u.email, u.firstname, u.lastname, u.password , u.img FROM users AS u WHERE u.email = ?";
             //préparer la requête
             $req = $this->connexion->prepare($request);
             //assigner le paramètre
@@ -164,4 +164,24 @@ class User
             throw new \Exception($e->getMessage());
         }
     }
+
+        public function updatePassword()
+    {
+        try {
+            //Récupération de la valeur de name (category)
+            $email = $this->email;
+            $password = $this->password;
+            //Ecrire la requête SQL
+            $request = "UPDATE users SET password = ? WHERE email = ?";
+            //préparer la requête
+            $req = $this->connexion->prepare($request);
+            //assigner le paramètre
+            $req->bindParam(2, $email, \PDO::PARAM_STR);
+            $req->bindParam(1, $password, \PDO::PARAM_STR);
+            $req->execute();
+        } catch (\Exception $e) {
+            throw new \Exception($e->getMessage());
+        }
+    }
+
 }

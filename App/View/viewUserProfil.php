@@ -16,10 +16,10 @@
     <main class="container-fluid">
     <article>
         <h2> Profil utilisateur</h2>
-        <p>Nom : </p>
-        <p>Prénom : </p>
-        <p>Email : </p>
-        <a href="/user/update/password"></a><button>Changer le mot de passe</button>
+        <p>Nom : <?= $user->getFirstname() ?> </p>
+        <p>Prénom : <?= $user->getLastname() ?> </p>
+        <p>Email : <?= $user->getEmail() ?> </p>
+        <a href="/task/password/update"><button>Changer le mot de passe</button></a>
     </article>    
     
     </main>
